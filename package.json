@@ -5,14 +5,20 @@
     "main": "dist/server.js",
     "scripts": {
         "start": "ts-node src/server.ts",
-        "build": "tsc"
+        "build": "tsc",
+        "generate-docs": "ts-node scripts/generate-openapi.ts && npx @redocly/cli build-docs openapi.json --output docs/index.html"
     },
     "dependencies": {
-        "express": "^5.1.0"
+        "express": "^5.1.0",
+        "redoc-cli": "^0.13.21",
+        "swagger-jsdoc": "^3.7.0",
+        "swagger-ui-express": "^5.0.1"
     },
     "devDependencies": {
+        "@redocly/cli": "^2.8.0",
         "@types/express": "^5.0.2",
         "@types/node": "^22.15.24",
+        "@types/swagger-jsdoc": "^6.0.4",
         "ts-node": "^10.9.2",
         "typescript": "^5.8.3"
     }
